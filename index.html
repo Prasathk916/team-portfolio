@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Development Frontend | Portfolio</title>
+    <style>
+      :root {
+        --bg-dark: #0a0a0a;
+        --accent-brown: #c9a063;
+        --accent-copper: #d4875c;
+        --card-glass: rgba(10, 10, 10, 0.95);
+        --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", "JetBrains Mono", monospace;
+        cursor: none;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: white;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      body.stop-scrolling {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 30px 50px;
+        display: flex;
+        justify-content: flex-end;
+        z-index: 1000;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        opacity: 0.7;
+        margin-left: 40px;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: var(--accent-brown);
+        opacity: 1;
+      }
+
+      /* --- Interactive Background --- */
+      #bg-canvas {
+        position: fixed;
+        top: -10%;
+        left: -10%;
+        width: 120vw;
+        height: 120vh;
+        z-index: -2;
+        background: #050505;
+        display: flex;
+        justify-content: space-around;
+        transition: transform 0.1s linear;
+      }
+
+      .bard {
+        width: 4px;
+        height: 200%;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--accent-brown),
+          var(--accent-copper),
+          transparent
+        );
+        opacity: 1;
+        transform: rotate(25deg);
+        animation: bardFlow 10s linear infinite;
+      }
+
+      @keyframes bardFlow {
+        0% {
+          transform: translateY(-30%) rotate(25deg);
+        }
+        100% {
+          transform: translateY(30%) rotate(25deg);
+        }
+      }
+
+      /* --- Glitter Cursor --- */
+      #cursor-glitter {
+        width: 6px;
+        height: 6px;
+        background: #fff;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 10000;
+        box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--accent-brown);
+        transition: transform 0.05s linear;
+      }
+
+      /* --- Hero --- */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        perspective: 1500px;
+        padding: 0 20px;
+      }
+
+      .floating-title {
+        font-size: clamp(2.5rem, 8vw, 6.5rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 0.85;
+        background: linear-gradient(
+          135deg,
+          #c9a063 0%,
+          #f4e4c1 25%,
+          #d4875c 50%,
+          #c9a063 75%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: luxuryShine 5s linear infinite,
+          floatAnim 6s ease-in-out infinite;
+        margin-bottom: 25px;
+      }
+
+      .hero-desc {
+        max-width: 800px;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #eee;
+        margin-bottom: 40px;
+        opacity: 0.9;
+        letter-spacing: 1px;
+        font-weight: 300;
+      }
+
+      .hero-desc span {
+        color: var(--accent-brown);
+        font-weight: bold;
+      }
+
+      @keyframes floatAnim {
+        0%,
+        100% {
+          transform: translateY(0) rotateX(0);
+        }
+        50% {
+          transform: translateY(-20px) rotateX(5deg);
+        }
+      }
+
+      @keyframes luxuryShine {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      .cta-button {
+        background: transparent;
+        border: 1px solid #fff;
+        color: #fff;
+        padding: 15px 40px;
+        font-size: 0.8rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        transition: 0.4s;
+      }
+
+      .cta-button:hover {
+        background: #fff;
+        color: #000;
+        transform: scale(1.1);
+      }
+
+      /* --- Grid --- */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 150px 20px;
+        z-index: 2;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 60px;
+      }
+
+      .profile-card {
+        background: var(--card-glass);
+        border: 2px solid rgba(255, 255, 255, 0.05);
+        padding: 40px;
+        position: relative;
+        transition: var(--transition-smooth);
+        transform-style: preserve-3d;
+      }
+
+      .profile-card:hover {
+        border-color: var(--accent-brown);
+        transform: perspective(2000px) rotateY(-10deg) rotateX(5deg)
+          translateY(-20px);
+      }
+
+      .img-wrapper {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 25px;
+        border: 1px solid var(--accent-brown);
+      }
+
+      .profile-card img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        transition: 0.8s;
+      }
+
+      .img-wrapper::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+      }
+
+      .profile-card:active .img-wrapper::after {
+        opacity: 0.8;
+      }
+      .profile-card:hover img {
+        transform: translateZ(50px) scale(1.1);
+      }
+      .profile-card h3 {
+        font-size: 1.8rem;
+        font-weight: 300;
+      }
+
+      /* --- CINEMATIC FULL SCREEN VIEW --- */
+      #cinematic-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.98);
+        z-index: 5000;
+        display: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        overflow-y: auto;
+        padding: 60px 20px;
+      }
+
+      #cinematic-overlay.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .focused-img {
+        max-height: 60vh;
+        border: 2px solid var(--accent-brown);
+        transform: scale(0.8);
+        transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 0 50px rgba(201, 160, 99, 0.3);
+        flex-shrink: 0;
+      }
+
+      #cinematic-overlay.active .focused-img {
+        transform: scale(1);
+      }
+
+      .focused-details {
+        margin-top: 30px;
+        text-align: center;
+        max-width: 600px;
+        padding-bottom: 30px;
+      }
+
+      .focused-details h2 {
+        font-size: 3rem;
+        color: var(--accent-brown);
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+      }
+
+      .focused-details p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #fff;
+        opacity: 0.8;
+      }
+
+      .close-hint {
+        margin-top: 20px;
+        margin-bottom: 40px;
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        opacity: 0.4;
+      }
+
+      /* --- Thank You Section --- */
+      .thank-you-section {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(to bottom, transparent, #050505);
+      }
+
+      .thank-you-title {
+        font-size: clamp(2rem, 5vw, 4rem);
+        color: var(--accent-brown);
+        letter-spacing: 10px;
+        font-weight: 200;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 1.5s ease-out;
+      }
+
+      .thank-you-section.visible .thank-you-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- Footer --- */
+      footer {
+        padding: 50px 20px;
+        text-align: center;
+        background: #050505;
+      }
+      .copyright {
+        font-size: 0.8rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--accent-brown);
+        opacity: 0.6;
+      }
+
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: #fff;
+        z-index: 2000;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#main-page">Main Page</a>
+      </nav>
+    </header>
+
+    <div id="cursor-glitter"></div>
+    <div id="progress"></div>
+    <div id="bg-canvas"></div>
+
+    <div id="cinematic-overlay" onclick="closeProfile()">
+      <img src="" alt="" class="focused-img" id="focusImg" />
+      <div class="focused-details">
+        <h2 id="focusName"></h2>
+        <p id="focusBio"></p>
+      </div>
+      <p class="close-hint">CLICK ANYWHERE TO EXIT</p>
+    </div>
+
+    <section class="hero">
+      <div class="floating-title" id="heroText">
+        WEB DEVELOPMENT<br />FRONTEND
+      </div>
+      <p class="hero-desc">
+        We are <span>elite members of NPRCET</span>, mentored by the prestigious
+        <span>BIT College Sathy</span>. Specializing in the domain of Web
+        Development Frontend, we possess the creative and technical prowess to
+        craft any webpage or high-end design using
+        <span>HTML, CSS, and JS</span>.
+      </p>
+      <button
+        class="cta-button"
+        onclick="document.getElementById('main-page').scrollIntoView({behavior: 'smooth'})"
+      >
+        Let's See Our Team
+      </button>
+    </section>
+
+    <div class="container" id="main-page">
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+
+    <section class="thank-you-section" id="thank-you">
+      <h1 class="thank-you-title">
+        Thank you for visiting <br />
+        our team's portfolio
+      </h1>
+    </section>
+
+    <footer>
+      <p class="copyright">
+        All rights reserved to web development front end team
+      </p>
+    </footer>
+
+    <script>
+      const bg = document.getElementById("bg-canvas");
+      for (let i = 0; i < 25; i++) {
+        const b = document.createElement("div");
+        b.className = "bard";
+        b.style.animationDelay = i * 0.4 + "s";
+        bg.appendChild(b);
+      }
+
+      const cursor = document.getElementById("cursor-glitter");
+      const heroText = document.getElementById("heroText");
+
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+        const xPos = (window.innerWidth / 2 - e.clientX) / 25;
+        const yPos = (window.innerHeight / 2 - e.clientY) / 25;
+        bg.style.transform = `translate(${xPos}px, ${yPos}px)`;
+        const xRot = (window.innerHeight / 2 - e.clientY) / 15;
+        const yRot = (e.clientX - window.innerWidth / 2) / 15;
+        heroText.style.transform = `rotateX(${xRot}deg) rotateY(${yRot}deg)`;
+      });
+
+      const grid = document.getElementById("teamGrid");
+      const members = [
+        {
+          name: "KASI PRASATH K",
+          img: "kasi,jpg.jpeg",
+          bio: "Information Technology student and aspiring Frontend Developer & Data Analyst with practical experience in HTML, CSS, JavaScript, and Power BI. Developed responsive web applications and team portfolios, and created interactive Power BI dashboards for data analysis and visualization. Passionate about transforming data into insights and building user-friendly web solutions. Actively enhancing skills through hands-on projects and continuous learning. <br><br><strong>Mobile:</strong> 63818 00551",
+        },
+        {
+          name: "PRAVEENRAJ M",
+          img: "praveen.jpg.jpeg",
+          bio: "I am from the Information Technology department. I am currently learning Frontend Development and have hands-on experience with HTML, CSS, JavaScript, and Bootstrap. I have completed several projects including responsive websites, team portfolio creation, and simple interactive web applications. I am continuously improving my skills by learning new technologies and building real-time projects. <br><br><strong>Mobile No:</strong> 9342544801",
+        },
+        {
+          name: "SAI KRISHNAN M",
+          img: "sai.jpg.jpeg",
+          bio: "Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning (AIML) with a focused interest in Frontend Development. Proficient in HTML, CSS, and JavaScript, with experience in developing clean, responsive, and user-centric web interfaces. Committed to continuous learning through hands-on projects and modern web development practices.<br><br><strong>Mobile No:</strong> 8438706839",
+        },
+        {
+          name: "NANDHINI D",
+          img: "nandhini.jpg.jpeg",
+          bio: "I am Nandhini, from the Artificial Intelligence and Data Science department, with a strong interest in Frontend Development. I have hands-on experience in HTML, CSS, JavaScript, and Bootstrap, and have built responsive websites, team portfolios, and interactive web applications. I enjoy creating clean, modern, and user-friendly interfaces with a focus on responsiveness and usability. I continuously enhance my skills by learning new technologies and working on real-time projects. <br><br><strong>Mobile no:</strong> 9787594551",
+        },
+        { name: "MITHUN R", img: "mithun.jpg.jpeg" },
+        {
+          name: "PRINCE S",
+          img: "prince.jpg.jpeg",
+          bio: "I am Prince, a B.E. Computer Science Engineering student and an aspiring Frontend Developer with a strong foundation in building clean, responsive, and user-focused websites. I actively work on UI/UX design and prompt engineering, focusing on usability, accessibility, and modern design principles. Alongside my technical journey, my involvement in the National Cadet Corps (NCC) has strengthened my leadership, discipline, teamwork, and problem-solving abilities.<br><br><strong>Mobile no:</strong> 8122621695",
+        },
+        {
+          name: "ANNAKAMESHWARI M",
+          img: "annakameshwari.jpg.jpeg",
+          bio: "I am from Electronics and Communication Engineering student with a strong passion for Frontend Development. I have hands-on experience in HTML, CSS, JavaScript, and Bootstrap, and I have built responsive websites, portfolio pages, and interactive web applications. I enjoy designing clean, modern, and user-friendly interfaces with a focus on responsiveness and usability. I continuously upgrade my skills by learning new technologies and working on real-time projects to strengthen my development expertise. <br><br><strong>Mobile No:</strong> 9600368814",
+        },
+        {
+          name: "DHAVAPRIYA",
+          img: "dhavapriya.jpg.jpeg",
+          bio: "I am a Computer Science Engineering student. I am passionate about Frontend Developer. I am actively learning HTML, CSS, and JavaScript, and I aim to create clean, responsive, and user-friendly websites. I continuously work on improving my skills by building practical projects and modern web interfaces.<br><br><strong>Mobile no :</strong> 6385804437",
+        },
+        {
+          name: "JANANI S",
+          img: "janani.jpg.jpeg",
+          bio: "I am a Frontend Developer from the Computer Science and Engineering (CSE) department, focused on creating visually appealing and responsive web applications. I have hands-on experience working with HTML, CSS, and JavaScript, and I enjoy building projects that improve user experience and usability.<br><br>I believe in writing clean code, learning new technologies, and continuously upgrading my skills through practice and projects.",
+        },
+      ];
+
+      members.forEach((person) => {
+        const card = document.createElement("div");
+        card.className = "profile-card";
+        card.onclick = () => openProfile(person);
+        card.innerHTML = `
+          <div class="img-wrapper">
+             <img src="${person.img}" alt="${person.name}" onerror="this.src='https://via.placeholder.com/400x500?text=Developer'">
+          </div>
+          <h3>${person.name}</h3>
+        `;
+        grid.appendChild(card);
+      });
+
+      function openProfile(person) {
+        const overlay = document.getElementById("cinematic-overlay");
+        document.getElementById("focusImg").src = person.img;
+        document.getElementById("focusName").textContent = person.name;
+
+        const bioText =
+          person.bio ||
+          "Expertise in high-performance frontend engineering and luxury creative design. Transforming complex requirements into elegant, user-centric solutions with a focus on pixel-perfect animation and responsive architecture.";
+        document.getElementById("focusBio").innerHTML = bioText;
+
+        overlay.style.display = "flex";
+        document.body.classList.add("stop-scrolling");
+        setTimeout(() => overlay.classList.add("active"), 10);
+      }
+
+      function closeProfile() {
+        const overlay = document.getElementById("cinematic-overlay");
+        overlay.classList.remove("active");
+        document.body.classList.remove("stop-scrolling");
+        setTimeout(() => (overlay.style.display = "none"), 500);
+      }
+
+      // Intersection Observer for Thank You section animation
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      observer.observe(document.getElementById("thank-you"));
+
+      window.addEventListener("scroll", () => {
+        if (document.body.classList.contains("stop-scrolling")) return;
+        const scrollPercent =
+          (window.scrollY /
+            (document.documentElement.scrollHeight - window.innerHeight)) *
+          100;
+        document.getElementById("progress").style.width = scrollPercent + "%";
+      });
+    </script>
+  </body>
+</html>
